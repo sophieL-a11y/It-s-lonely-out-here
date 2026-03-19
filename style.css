@@ -1,0 +1,468 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; 
+    background-color: black;
+    font-family: "Times New Roman", serif;
+    color: white;
+}
+
+/* --- THE VOICE CLASSES --- */
+
+.ben-voice {
+    font-family: 'Luminari', fantasy !important;
+    text-transform: none;
+    letter-spacing: 1px;
+}
+
+.ben-title {
+    font-family: 'Luminari', fantasy !important;
+    font-size: 72px !important;
+    text-transform: none;
+}
+
+.system-voice {
+    font-family: 'OCR A Std', 'Courier New', monospace !important;
+    text-transform: none;
+    color: #ffffff !important;
+}
+
+.quest-voice {
+    font-family: 'cursive' !important;
+    font-style: italic;
+}
+
+.typewriter-voice {
+    font-family: "American Typewriter", "Courier", serif !important;
+}
+
+/* --- BUTTONS & LINKS (Unified Styling) --- */
+
+button {
+    /* Large & Spaced */
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    margin: 15px 0; 
+    
+    font-family: "American Typewriter", "Courier", serif;
+    font-weight: bold;
+    
+    /* Glass Style (Matching your release button request) */
+    background-color: rgba(255, 255, 255, 0.15); 
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px; 
+    
+    cursor: pointer;
+    backdrop-filter: blur(8px); 
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column; /* Keeps them stacked vertically */
+    align-items: center;
+    justify-content: center;
+    gap: 40px; /* This creates the space between the buttons */
+    width: 100%;
+    margin-top: 20px;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+    border-color: white;
+}
+.bottom-right-link {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: underline;
+    opacity: 0.7;
+    z-index: 100;
+    font-family: "American Typewriter", "Courier", serif;
+    transition: opacity 0.3s ease;
+}
+
+.bottom-right-link:hover {
+    opacity: 1;
+}
+
+/* --- NAVIGATION & LAYOUT --- */
+
+.nav-text {
+    opacity: 0;
+    pointer-events: none; 
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transform: translateX(-10px); 
+    white-space: nowrap;
+    margin-right: 15px;
+    
+    /* THE FIX IS HERE */
+    font-family: "American Typewriter", "Courier", serif !important;
+    color: white;
+}
+
+#game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center; /* Horizontal Center */
+    align-items: center;     /* Vertical Center */
+    z-index: 10;
+    pointer-events: none;
+}
+
+.nav-container {
+    position: fixed !important; /* Fixed keeps it out of the normal layout flow */
+    right: 50px;
+    top: 50%;
+    transform: translateY(-50%) !important;
+    
+    /* Use 'flex' only for the internal stacking of circles, 
+       not for the whole screen */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 40px;
+    
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.nav-item {
+    position: static !important; 
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+}
+.nav-item:nth-of-type(1) { top: 0px;   right: 120px; } 
+.nav-item:nth-of-type(2) { top: 120px; right: 250px; } 
+.nav-item:nth-of-type(3) { top: 260px; right: 50px;  } 
+.nav-item:nth-of-type(4) { top: 360px; right: 180px; }
+
+.nav-item:hover .nav-text {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.circle {
+    width: 20px;
+    height: 20px;
+    border: 2px solid white;
+    border-radius: 50%;
+    /* Remove any absolute positioning on the circles themselves 
+       so they follow the flexbox rules */
+    position: relative; 
+    left: auto;
+    top: auto;
+}
+
+.circle-container {
+    display: flex;
+    flex-direction: column; /* Stacks them vertically */
+    align-items: flex-end;   /* Aligns them to the right */
+    justify-content: center; /* Centers the stack vertically on the screen */
+    gap: 20px;              /* Space between each circle */
+    
+    position: fixed;
+    right: 30px;            /* Distance from the right edge */
+    top: 0;
+    height: 100vh;          /* Takes up full height to center properly */
+    
+    /* REMOVE the line by ensuring no borders or backgrounds are set here */
+    border: none;
+    background: none;
+}
+
+/* Ensure the line element itself is hidden if you had a separate div for it */
+.line-element, .vertical-line {
+    display: none;
+}
+
+.nav-item .circle {
+    width: 25px;           /* Larger size */
+    height: 25px;          /* Larger size */
+    border: 2px solid white;
+    border-radius: 50%;
+    background: transparent;
+    transition: all 0.3s ease;
+    flex-shrink: 0;        /* Prevents circle from squishing */
+}
+
+/* Hover effect */
+.nav-item:hover .circle {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 15px white;
+    transform: scale(1.2); /* Slight grow on hover */
+}
+
+.writing-area {
+    position: relative !important; /* This "unlocks" it from the screen */
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 70vw;
+    height: 40vh;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid white;
+    padding: 15px;
+    color: white;
+    resize: none;
+}
+
+.writing-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 20px; /* Space between box and button */
+}
+
+.release-btn {
+    /* Large & Spaced - matches your unified button styling */
+    margin: 0; 
+}
+
+/* --- ANIMATIONS --- */
+
+.glitch-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: black; z-index: 999;
+    animation: glitch-anim 0.2s infinite;
+}
+
+@keyframes glitch-anim {
+    0% { transform: translate(0); }
+    20% { transform: translate(-5px, 5px); background: #000033; }
+    40% { transform: translate(5px, -5px); }
+    60% { transform: translate(-5px, -2px); background: #330000; }
+    100% { transform: translate(0); }
+}
+
+.constellation-svg line {
+    display: none
+}
+
+.dissolve {
+    animation: fadeIn 2s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.full-screen-click {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+    /* This MUST be auto to allow page progression */
+    pointer-events: auto !important; 
+    z-index: 5;
+}
+
+.monologue-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* Centers button horizontally */
+    justify-content: center; /* Centers everything vertically */
+    text-align: center;     /* Centers text lines */
+    width: 100%;            /* Uses the full width of #content */
+}
+
+/* 1. LAYOUT RULES: These handle the size and spacing only */
+.monologue-container h1, 
+.speech-bubble-container h1 {
+    max-width: 650px;
+    margin: 0 auto 30px auto;
+    line-height: 1.4;
+    /* REMOVED font-family from here */
+}
+
+/* 2. VOICE RULES: These handle ONLY the font and personality */
+.ben-voice {
+    font-family: 'Luminari', fantasy !important;
+    color: white; /* or whatever Ben's color is */
+}
+
+.system-voice {
+    font-family: 'OCR A Std', monospace !important;
+    color: #00FF00; /* maybe a slight green or different white? */
+}
+.monologue-container p {
+    max-width: 600px;       /* The "Boundary" you wanted */
+    line-height: 1.6;
+    margin-bottom: 30px;    /* Space before the button */
+}
+
+p {
+    text-align: center;      /* Centers the text lines */
+    margin-left: auto;       /* Centers the block itself */
+    margin-right: auto;      /* Centers the block itself */
+    width: fit-content;      /* Prevents the block from being 100% wide */
+    max-width: 80vw;         /* Keeps it from hitting the screen edges */
+}
+
+/* Specific container for Ben's shorter observations */
+.speech-bubble-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+}
+
+/* 1. The ORIGINAL background (from background.js) */
+/* We target the canvas that is NOT inside our new container */
+canvas:not(#canvas-container canvas) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1; 
+    display: block;
+}
+
+/* 2. The BLOB canvas (from your new code) */
+#canvas-container canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    display: block;
+    transition: opacity 0.5s ease; /* Optional: adds a tiny bit of CSS smoothing */
+}
+
+/* Ensure buttons can still be clicked */
+button, .nav-item, .circle {
+    pointer-events: auto;
+}
+
+/* The black curtain for transitions */
+#fade-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease-in-out;
+    z-index: 9999; /* Above everything */
+}
+
+#fade-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* The Return link specifically for the Blob page */
+.blob-return-link {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: underline;
+    opacity: 0.7;
+    z-index: 10000; /* Above the fade overlay */
+    font-family: "American Typewriter", "Courier", serif;
+}
+
+/* The container that centers everything */
+.release-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* The vertical stacker */
+.release-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px; /* Space between the rectangle and the button */
+}
+
+.word {
+    display: inline-block;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    /* This prevents the "erased spacing" glitch */
+    white-space: pre-wrap; 
+}
+
+.word.visible {
+    opacity: 1;
+}
+
+.connect-btn:hover {
+    background: white;
+    color: black;
+}
+
+#content {
+    position: fixed; /* Fixed ensures it stays locked to the screen dimensions */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    
+    /* The "Center Everything" Logic */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertical center */
+    align-items: center;     /* Horizontal center */
+    
+    /* Click Logic */
+    pointer-events: none;    /* Lets you click the background blob */
+    z-index: 20;
+}
+
+/* This makes sure buttons and text inside #content CAN be clicked */
+#content > * {
+    pointer-events: auto;
+}
+
+.fade-out {
+    opacity: 0;
+    pointer-events: none; /* Prevents clicking it while it's fading */
+    transition: opacity 1s ease-out; /* Adjust 1s to make it faster or slower */
+}
+
+.nav-item.locked {
+    cursor: not-allowed;
+    filter: grayscale(1) blur(1px);
+    opacity: 0.5;
+}
+
+.nav-item.locked:hover .nav-text {
+    opacity: 0.5; /* Show the text faintly so they know it's there but locked */
+}
+
+body.final-glitch {
+    background: url('end.gif') no-repeat center center fixed !important;
+    background-size: cover !important;
+    background-color: black !important; /* Fallback while loading */
+}
